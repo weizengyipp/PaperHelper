@@ -1,0 +1,83 @@
+# ============================================================
+# Paper Helper - 文章改写工具配置文件
+# ============================================================
+
+# ---------------------------
+# 智普AI API配置
+# ---------------------------
+glm_api:
+  # API基础地址
+  api_base: "https://open.bigmodel.cn/api/paas/v4"
+  # 模型名称（支持：glm-4.5-air, glm-4.5-flash, glm-4-air等）
+  model_name: "glm-4.5-air"
+  # 第一次API调用超时时间（秒），后续重试每次增加30秒
+  timeout: 180
+  # 最大重试次数
+  retry_times: 3
+
+# ---------------------------
+# 相似度校验配置
+# ---------------------------
+similarity:
+  # 全局相似度合格阈值，低于此值视为达标（范围：0.0-1.0）
+  global_threshold: 0.3
+  # 单句相似度超标阈值，高于此值视为重复片段（范围：0.0-1.0）
+  sentence_threshold: 0.5
+  # 最小片段长度，低于此长度的句子不参与相似度计算（字符数）
+  min_segment_length: 10
+  # 第二轮针对性修复的最小重复片段数量阈值，低于此值则跳过第二轮直接进入第三轮
+  min_duplicate_segments_for_second_round: 5
+
+# ---------------------------
+# 改写风格配置
+# ---------------------------
+style:
+  # 改写风格名称（当前固定为科普风格）
+  name: "科普风格"
+  # 风格描述
+  description: "严谨通俗风格，适合学术内容科普转化"
+
+# ---------------------------
+# 提取器配置（文章内容提取）
+# ---------------------------
+extractor:
+  # 微信公众号文章DOM过滤选择器（移除广告、推荐等无关内容）
+  wechat_dom_filters:
+    - ".rich_media_extra"
+    - ".profile_card"
+    - ".recommend_article"
+    - ".ads_area"
+    - ".like_area"
+    - ".copyright_area"
+  # 是否启用Playwright作为备用提取方案（需额外安装playwright）
+  playwright_fallback: false
+  # 最小内容长度（字符数），低于此值的文章不处理
+  min_content_length: 100
+
+# ---------------------------
+# 输出配置
+# ---------------------------
+output:
+  # 输出文件保存目录（相对于项目根目录）
+  output_dir: "data/output"
+  # Markdown格式化配置
+  markdown:
+    # 是否保留原有格式
+    preserve_format: true
+    # 标题样式（h1/h2/h3）
+    title_style: "h1"
+    # 段落样式
+    paragraph_style: "p"
+  # 日志级别（DEBUG/INFO/WARNING/ERROR）
+  log_level: "INFO"
+  # 日志文件路径
+  log_file: "logs/app.log"
+  # 是否启用缓存
+  cache_enabled: false
+
+# ---------------------------
+# 性能配置
+# ---------------------------
+performance:
+  # 最大处理时间（分钟），超过此时间强制终止
+  max_processing_time_minutes: 15
